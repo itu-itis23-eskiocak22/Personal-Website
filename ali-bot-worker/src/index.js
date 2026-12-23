@@ -1,6 +1,6 @@
 import { PERSONA } from './persona.js';
 
-const MODEL = '@cf/openai/gpt-oss-120b';
+const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 // Model uzun talimattaki dil ve hitap kurallarını atlayabiliyor; bu hatırlatma son mesajın hemen ardından gider.
 const REPLY_REMINDER =
   "Write your reply in the same language as the visitor's last message above: English message, English reply; Turkish message, Turkish reply. This includes refusals. If that message calls you something friendly like kanka, kral, reis, hocam or bro, you must use the same word back once; otherwise use no such word.";
@@ -43,7 +43,7 @@ export default {
           ...messages,
           { role: 'system', content: REPLY_REMINDER },
         ],
-        reasoning_effort: 'low',
+        chat_template_kwargs: { enable_thinking: false },
         max_tokens: 900,
         temperature: 0.5,
       });
