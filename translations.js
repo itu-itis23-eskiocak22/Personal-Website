@@ -52,7 +52,7 @@ const translations = {
 
         
         "edu_itu_degree": "B.Sc. Computer Engineering (4th Year)",
-        "edu_itu_meta": "Istanbul, Turkey | GPA: 3.34 / 4.00 | Exp. Grad: 2027",
+        "edu_itu_meta": "Istanbul, Turkey | GPA: 3.32 / 4.00 | Exp. Grad: 2027",
         "edu_uah_degree": "Erasmus+ Exchange Student",
         "edu_uah_meta": "Alcalá de Henares, Spain | 01/2026 – 06/2026",
         "edu_hs_name": "Hatay Science Highschool",
@@ -134,7 +134,7 @@ const translations = {
 
         
         "edu_itu_degree": "Lisans, Bilgisayar Mühendisliği (4. Sınıf)",
-        "edu_itu_meta": "İstanbul, Türkiye | Ort: 3.34 / 4.00 | Beklenen Mez: 2027",
+        "edu_itu_meta": "İstanbul, Türkiye | Ort: 3.32 / 4.00 | Beklenen Mez: 2027",
         "edu_uah_degree": "Erasmus+ Değişim Öğrencisi",
         "edu_uah_meta": "Alcalá de Henares, İspanya | 01/2026 – 06/2026",
         "edu_hs_name": "Hatay Fen Lisesi",

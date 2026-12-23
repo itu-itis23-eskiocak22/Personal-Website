@@ -8,8 +8,7 @@
         en: {
             open: 'Chat with Ali Bot',
             close: 'Close chat',
-            notice: "I'm the AI version of Ali and I can make mistakes. Please don't share personal information.",
-            hello: "Hi! I'm Ali Bot. Ask me about my work, projects or travels.",
+            hello: "Hi! I'm Ali Bot. Even when you can't reach Ali right away, you can ask me about him. Just keep in mind that I'm his AI version and can always make mistakes.",
             placeholder: 'Type a message...',
             send: 'Send',
             typing: 'Ali Bot is typing',
@@ -21,8 +20,7 @@
         tr: {
             open: 'Ali Bot ile sohbet et',
             close: 'Sohbeti kapat',
-            notice: "Ben Ali'nin yapay zekâ versiyonuyum, hata yapabilirim. Lütfen kişisel bilgi paylaşma.",
-            hello: 'Selam! Ben Ali Bot. İşlerimi, projelerimi veya gezilerimi sorabilirsin.',
+            hello: "Selam! Ben Ali Bot. Ali'ye anlık olarak ulaşamasan da onun hakkındaki soruları bana sorabilirsin, ancak yapay zeka versiyonu olarak her zaman hata yapabileceğimi unutma.",
             placeholder: 'Mesaj yaz...',
             send: 'Gönder',
             typing: 'Ali Bot yazıyor',
@@ -46,7 +44,6 @@
                 <strong>Ali Bot</strong><span class="ali-bot-badge">AI</span>
                 <button type="button" class="ali-bot-close"><i class="fas fa-times" aria-hidden="true"></i></button>
             </header>
-            <p class="ali-bot-notice"></p>
             <div class="ali-bot-log" role="log" aria-live="polite">
                 <p class="ali-bot-msg bot ali-bot-hello"></p>
                 <div class="ali-bot-suggestions"></div>
@@ -74,7 +71,6 @@
         const t = TEXT[lang];
         toggle.setAttribute('aria-label', t.open);
         $('.ali-bot-close').setAttribute('aria-label', t.close);
-        $('.ali-bot-notice').textContent = t.notice;
         $('.ali-bot-hello').textContent = t.hello;
         input.placeholder = t.placeholder;
         input.setAttribute('aria-label', t.placeholder);

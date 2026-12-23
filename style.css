@@ -243,23 +243,59 @@ h1, h2, h3, h4 {
     gap: 2rem;
 }
 
-.lang-btn {
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--text-primary);
+.lang-toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: none;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--glass-border);
-    padding: 0.4rem 0.8rem;
-    border-radius: 6px;
+    border-radius: 999px;
     cursor: pointer;
     font-family: 'Outfit', sans-serif;
     font-weight: 600;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
+    font-size: 0.85rem;
 }
 
-.lang-btn:hover {
-    background: var(--accent-1);
-    border-color: var(--accent-1);
-    color: #fff;
+.lang-toggle::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: 999px;
+    background: var(--gradient);
+    transition: transform 0.25s ease;
+}
+
+.lang-toggle[data-lang="en"]::before {
+    transform: translateX(100%);
+}
+
+.lang-toggle span {
+    position: relative;
+    padding: 0.3rem 0.7rem;
+    color: var(--text-secondary);
+    transition: color 0.25s ease;
+}
+
+.lang-toggle[data-lang="tr"] [data-option="tr"],
+.lang-toggle[data-lang="en"] [data-option="en"] {
+    color: var(--bg-color);
+}
+
+.lang-toggle:focus-visible {
+    outline: 2px solid var(--accent-1);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lang-toggle::before,
+    .lang-toggle span {
+        transition: none;
+    }
 }
 
 .nav-links {

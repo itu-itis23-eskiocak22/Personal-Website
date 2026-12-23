@@ -1,9 +1,9 @@
 import { PERSONA } from './persona.js';
 
 const MODEL = '@cf/openai/gpt-oss-120b';
-// Uzun Türkçe talimat modeli Türkçeye çekiyor; bu hatırlatma son mesajın hemen ardından gider.
-const LANGUAGE_REMINDER =
-  "Write your reply in the same language as the visitor's last message above: English message, English reply; Turkish message, Turkish reply. This includes refusals.";
+// Model uzun talimattaki dil ve hitap kurallarını atlayabiliyor; bu hatırlatma son mesajın hemen ardından gider.
+const REPLY_REMINDER =
+  "Write your reply in the same language as the visitor's last message above: English message, English reply; Turkish message, Turkish reply. This includes refusals. If that message calls you something friendly like kanka, kral, reis, hocam or bro, you must use the same word back once; otherwise use no such word.";
 const MAX_BODY = 16_000;
 const MAX_HISTORY = 9; // tek sayı: geçmiş her zaman ziyaretçi mesajıyla başlar
 const MAX_USER_CHARS = 500;
@@ -41,7 +41,7 @@ export default {
         messages: [
           { role: 'system', content: PERSONA },
           ...messages,
-          { role: 'system', content: LANGUAGE_REMINDER },
+          { role: 'system', content: REPLY_REMINDER },
         ],
         reasoning_effort: 'low',
         max_tokens: 900,

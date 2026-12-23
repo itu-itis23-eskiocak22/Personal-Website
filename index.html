@@ -20,10 +20,10 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=13">
-    <link rel="stylesheet" href="ali-bot.css?v=1">
+    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="ali-bot.css?v=2">
     <!-- Translations -->
-    <script src="translations.js?v=3"></script>
+    <script src="translations.js?v=4"></script>
     <!-- Poems Data -->
     <script src="poems.js"></script>
 </head>
@@ -45,7 +45,10 @@
                     <li><a href="#albums" data-i18n="nav_albums">Albums</a></li>
                     <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
                 </ul>
-                <button id="lang-toggle" class="lang-btn">TR</button>
+                <button type="button" id="lang-toggle" class="lang-toggle" data-lang="en" aria-label="Türkçeye geç">
+                    <span data-option="tr">TR</span>
+                    <span data-option="en">EN</span>
+                </button>
             </div>
         </div>
     </nav>
@@ -156,7 +159,7 @@
                     <div class="edu-icon"><span style="font-size: 2.5rem; line-height: 1;">🇹🇷</span></div>
                     <h3>Istanbul Technical University (ITU)</h3>
                     <p class="edu-degree" data-i18n="edu_itu_degree">B.Sc. Computer Engineering (4th Year)</p>
-                    <p class="edu-meta" data-i18n="edu_itu_meta">Istanbul, Turkey | GPA: 3.34 / 4.00 | Exp. Grad: 2027</p>
+                    <p class="edu-meta" data-i18n="edu_itu_meta">Istanbul, Turkey | GPA: 3.32 / 4.00 | Exp. Grad: 2027</p>
                 </div>
 
                 <div class="glass-card edu-card fade-in">
@@ -486,7 +489,7 @@
         </div>
     </div>
 
-    <script src="ali-bot.js?v=1"></script>
-    <script src="script.js?v=6"></script>
+    <script src="ali-bot.js?v=2"></script>
+    <script src="script.js?v=7"></script>
 </body>
 </html>

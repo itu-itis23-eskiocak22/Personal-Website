@@ -84,11 +84,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
         
-        if (lang === 'en') {
-            langBtn.textContent = 'TR';
-        } else {
-            langBtn.textContent = 'EN';
-        }
+        langBtn.dataset.lang = lang;
+        langBtn.setAttribute('aria-label', lang === 'en' ? 'Türkçeye geç' : 'Switch to English');
 
         document.documentElement.lang = lang;
         document.dispatchEvent(new CustomEvent('site:language', { detail: lang }));
