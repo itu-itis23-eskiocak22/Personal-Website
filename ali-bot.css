@@ -1,0 +1,218 @@
+.ali-bot [hidden] {
+    display: none !important;
+}
+
+.ali-bot button,
+.ali-bot input {
+    font: inherit;
+}
+
+.ali-bot button {
+    cursor: pointer;
+}
+
+.ali-bot :focus-visible {
+    outline: 2px solid var(--accent-1);
+    outline-offset: 2px;
+}
+
+.ali-bot-toggle,
+.ali-bot-panel {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1500; /* menünün üstünde, site pencerelerinin altında */
+}
+
+.ali-bot-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.3rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--gradient);
+    color: var(--bg-color);
+    font-weight: 600 !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease;
+}
+
+.ali-bot-toggle:hover {
+    transform: translateY(-3px);
+}
+
+.ali-bot-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(380px, calc(100vw - 2rem));
+    height: min(560px, calc(100dvh - 3rem));
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    background: #131d35;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.ali-bot-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.ali-bot-header img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ali-bot-badge {
+    padding: 0 0.45rem;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent-1);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.ali-bot-close {
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+}
+
+.ali-bot-close:hover {
+    color: var(--text-primary);
+}
+
+.ali-bot-notice {
+    padding: 0.6rem 1rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.ali-bot-log {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.ali-bot-msg {
+    max-width: 85%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.ali-bot-msg.bot {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.ali-bot-msg.user {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: var(--accent-1);
+    color: var(--bg-color);
+}
+
+.ali-bot-msg.typing,
+.ali-bot-msg.error {
+    color: var(--text-secondary);
+}
+
+.ali-bot-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ali-bot-suggestions button {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 999px;
+    background: none;
+    color: var(--accent-1);
+    font-size: 0.85rem;
+}
+
+.ali-bot-suggestions button:hover {
+    background: rgba(56, 189, 248, 0.1);
+}
+
+.ali-bot-form {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.ali-bot-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    font-size: 1rem; /* 16px altı iOS'ta yakınlaştırma yapar */
+}
+
+.ali-bot-form input::placeholder {
+    color: var(--text-secondary);
+}
+
+.ali-bot-form button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: var(--gradient);
+    color: var(--bg-color);
+}
+
+.ali-bot-form button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+@media (max-width: 480px) {
+    .ali-bot-toggle,
+    .ali-bot-panel {
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .ali-bot-toggle {
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        padding: 0;
+    }
+
+    .ali-bot-toggle span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ali-bot-toggle {
+        transition: none;
+    }
+}

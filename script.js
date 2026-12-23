@@ -89,6 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             langBtn.textContent = 'EN';
         }
+
+        document.documentElement.lang = lang;
+        document.dispatchEvent(new CustomEvent('site:language', { detail: lang }));
     }
 
     langBtn.addEventListener('click', () => {
