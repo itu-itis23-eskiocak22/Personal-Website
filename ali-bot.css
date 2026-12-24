@@ -46,7 +46,7 @@
     display: flex;
     flex-direction: column;
     width: min(380px, calc(100vw - 2rem));
-    height: min(560px, calc(100dvh - 3rem));
+    height: min(640px, calc(100dvh - 3rem));
     overflow: hidden;
     border: 1px solid var(--glass-border);
     border-radius: 20px;
@@ -62,11 +62,68 @@
     border-bottom: 1px solid var(--glass-border);
 }
 
-.ali-bot-header img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
+.ali-bot-stage {
+    flex: none;
+    height: 136px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--glass-border);
+    background: linear-gradient(160deg, #7cc4e8, #8f9bea);
+}
+
+.ali-avatar {
+    display: block;
+    height: 100%;
+    margin: 0 auto;
+}
+
+.ali-avatar [data-shape] {
+    display: none;
+}
+
+.ali-avatar[data-mouth="rest"] [data-shape="rest"],
+.ali-avatar[data-mouth="closed"] [data-shape="closed"],
+.ali-avatar[data-mouth="small"] [data-shape="small"],
+.ali-avatar[data-mouth="wide"] [data-shape="wide"],
+.ali-avatar[data-mouth="open"] [data-shape="open"],
+.ali-avatar[data-mouth="round"] [data-shape="round"] {
+    display: inline;
+}
+
+.ali-avatar-eyes {
+    transform-origin: 200px 147px;
+    animation: ali-blink 4.5s infinite;
+}
+
+.ali-avatar-pupils {
+    transition: transform 0.25s ease;
+}
+
+.thinking .ali-avatar-pupils {
+    transform: translate(4px, -3px);
+}
+
+.ali-avatar-head {
+    transform-origin: 200px 245px;
+}
+
+.speaking .ali-avatar-head {
+    animation: ali-nod 1.8s ease-in-out infinite;
+}
+
+@keyframes ali-blink {
+    0%, 95%, 100% { transform: scaleY(1); }
+    97.5% { transform: scaleY(0.1); }
+}
+
+@keyframes ali-nod {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg) translateY(1px); }
+}
+
+.ali-bot-note {
+    padding: 0.5rem 1rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
 }
 
 .ali-bot-badge {
@@ -78,15 +135,28 @@
     font-weight: 600;
 }
 
+.ali-bot-voice,
 .ali-bot-close {
-    width: 36px;
-    height: 36px;
-    margin-left: auto;
+    width: 40px;
+    height: 40px;
     border: none;
     background: none;
     color: var(--text-secondary);
 }
 
+.ali-bot-voice {
+    margin-left: auto;
+}
+
+.ali-bot-voice[hidden] + .ali-bot-close {
+    margin-left: auto;
+}
+
+.ali-bot-voice[aria-pressed="true"] {
+    color: var(--accent-1);
+}
+
+.ali-bot-voice:not([aria-pressed="true"]):hover,
 .ali-bot-close:hover {
     color: var(--text-primary);
 }
@@ -204,7 +274,18 @@
     }
 }
 
+@media (max-height: 480px) {
+    .ali-bot-stage {
+        height: 84px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .ali-avatar-eyes,
+    .speaking .ali-avatar-head {
+        animation: none;
+    }
+
     .ali-bot-toggle {
         transition: none;
     }

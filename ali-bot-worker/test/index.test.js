@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { VisitorCounter, cleanReply, parseMessages } from '../src/index.js';
+import { buildSsml, detectLanguage } from '../src/speech.js';
 
 const SITE = 'https://site.example';
 
@@ -67,6 +68,42 @@ test('reports bursts, AI failures and empty replies', async () => {
   assert.equal((await ask(makeEnv({ BURST: { limit: async () => ({ success: false }) } }))).status, 429);
   assert.equal((await ask(makeEnv({ AI: { run: async () => { throw new Error('quota'); } } }))).status, 503);
   assert.equal((await ask(makeEnv({ AI: { run: async () => ({ choices: [] }) } }))).status, 503);
+});
+
+test('speaks only replies signed by the bot', async () => {
+  const env = makeEnv({ AZURE_SPEECH_KEY: 'test', AZURE_SPEECH_REGION: 'testregion' });
+  const realFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init) => { calls.push([url, init.body]); return new Response('mp3'); };
+  try {
+    const signed = await (await ask(env)).json();
+    const speak = (body, options) => ask(env, { url: 'https://bot.example/speech', body: JSON.stringify(body), ...options });
+    const ok = { text: signed.reply, speech: signed.speech };
+    const res = await speak(ok);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('Content-Type'), 'audio/mpeg');
+    assert.match(calls[0][0], /^https:\/\/testregion\.tts\.speech\.microsoft\.com\//);
+    assert.equal((await speak({ ...ok, text: 'Başka metin' })).status, 400);
+    assert.equal((await speak({ text: 'Selam!' })).status, 400);
+    assert.equal((await speak(ok, { origin: 'https://evil.example' })).status, 403);
+    assert.equal(calls.length, 1);
+    assert.equal((await speak(ok)).status, 200);
+    assert.equal((await speak(ok)).status, 429);
+    globalThis.fetch = async () => new Response('', { status: 429 });
+    assert.equal((await speak(ok, { ip: '9.9.9.9' })).status, 503);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('marks language and English terms for speech', () => {
+  assert.equal(detectLanguage('I study at ITU and it is great.'), 'en');
+  assert.equal(detectLanguage("Prof. İlkay Öksüz ile çalışıyorum."), 'tr');
+  const ssml = buildSsml('Cloud & <b> için backend yazdım, italik değil.');
+  assert.match(ssml, /<lang xml:lang="en-US">Cloud<\/lang>/);
+  assert.match(ssml, /<lang xml:lang="en-US">backend<\/lang>/);
+  assert.match(ssml, /&amp; &lt;b&gt;/);
+  assert.equal(ssml.match(/en-US">/g).length, 2);
 });
 
 test('cleans replies', () => {

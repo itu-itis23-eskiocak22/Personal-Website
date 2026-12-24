@@ -8,7 +8,9 @@
     // Örnek: "https://example.com,https://www.example.com"
     "ALLOWED_ORIGINS": "https://alidavuteskiocak.net.tr,https://www.alidavuteskiocak.net.tr,http://alidavuteskiocak.net.tr,http://www.alidavuteskiocak.net.tr",
     // Bir ziyaretçinin günde gönderebileceği mesaj sayısı.
-    "DAILY_LIMIT": "20"
+    "DAILY_LIMIT": "20",
+    // Sesli cevaplar. Anahtar burada değil: npx wrangler secret put AZURE_SPEECH_KEY
+    "AZURE_SPEECH_REGION": "swedencentral"
   },
   "ratelimits": [
     { "name": "BURST", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }

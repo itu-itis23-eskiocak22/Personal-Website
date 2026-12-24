@@ -1,4 +1,5 @@
 import { PERSONA } from './persona.js';
+import { signSpeech, synthesize, verifySpeech } from './speech.js';
 
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 // Model uzun talimattaki dil ve hitap kurallarını atlayabiliyor; bu hatırlatma son mesajın hemen ardından gider.
@@ -23,6 +24,8 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, cors);
 
+    if (new URL(request.url).pathname === '/speech') return speak(request, env, cors);
+
     const messages = parseMessages(await request.text());
     if (!messages) return json({ error: 'bad_request' }, 400, cors);
 
@@ -30,11 +33,7 @@ export default {
     const { success } = await env.BURST.limit({ key: visitor });
     if (!success) return json({ error: 'slow_down' }, 429, cors);
 
-    const counter = env.VISITORS.get(env.VISITORS.idFromName(visitor));
-    const { allowed } = await (
-      await counter.fetch(`https://counter/?limit=${Number(env.DAILY_LIMIT) || 20}`)
-    ).json();
-    if (!allowed) return json({ error: 'daily_limit' }, 429, cors);
+    if (!(await underDailyLimit(env, visitor))) return json({ error: 'daily_limit' }, 429, cors);
 
     try {
       const result = await env.AI.run(MODEL, {
@@ -49,7 +48,7 @@ export default {
       });
       const reply = cleanReply(result?.choices?.[0]?.message?.content ?? result?.response ?? '');
       if (!reply) throw new Error('empty reply');
-      return json({ reply }, 200, cors);
+      return json({ reply, speech: await signSpeech(env, reply) }, 200, cors);
     } catch (err) {
       // Günlük ücretsiz kota dolduğunda da buraya düşer.
       console.error('AI error:', err?.message);
@@ -57,6 +56,32 @@ export default {
     }
   },
 };
+
+/** Botun imzaladığı bir cevabı mp3 olarak döndürür. */
+async function speak(request, env, cors) {
+  const text = await verifySpeech(env, await request.text());
+  if (!text) return json({ error: 'bad_request' }, 400, cors);
+
+  // Sohbetten ayrı sayılır; aynı cevabı tekrar tekrar okutup kotayı bitirmeyi önler.
+  const visitor = `speech|${await visitorKey(request)}`;
+  const { success } = await env.BURST.limit({ key: visitor });
+  if (!success) return json({ error: 'slow_down' }, 429, cors);
+  if (!(await underDailyLimit(env, visitor))) return json({ error: 'daily_limit' }, 429, cors);
+
+  try {
+    const audio = await synthesize(env, text);
+    return new Response(audio, { headers: { ...cors, 'Content-Type': 'audio/mpeg' } });
+  } catch (err) {
+    console.error('Speech error:', err?.message);
+    return json({ error: 'unavailable' }, 503, cors);
+  }
+}
+
+async function underDailyLimit(env, key) {
+  const counter = env.VISITORS.get(env.VISITORS.idFromName(key));
+  const res = await counter.fetch(`https://counter/?limit=${Number(env.DAILY_LIMIT) || 20}`);
+  return (await res.json()).allowed;
+}
 
 /** Bir ziyaretçinin günlük mesaj sayısını tutar ve ertesi gün kendini siler. */
 export class VisitorCounter {
