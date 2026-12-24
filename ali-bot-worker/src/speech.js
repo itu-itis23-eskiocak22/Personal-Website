@@ -7,7 +7,8 @@ const ENGLISH_TERMS = [
   'Power ?BI', 'ArcSight Logger', 'Computer Engineering', 'Microsoft Azure', 'Azure', 'Unbound App', 'Unbound',
   'transfer learning', 'predictive maintenance', 'multivariate', 'machine learning', 'open-weight', 'serverless',
   'backend', 'frontend', 'dashboards?', 'Cloud', 'JavaScript', 'TypeScript', 'Python', 'GitHub', 'LinkedIn', 'YouTube',
-  'Linkin Park', 'Hybrid Theory', 'Meteora', 'Three Days Grace', 'One-X', 'Paramore', 'Brand New Eyes', 'AI/ML', 'AI', 'IT',
+  'React Native', 'Data Structures', 'Object Oriented Programming', 'competitive programming', 'Brain Tumor Detection',
+  'Cloud Feasibility Test', 'Microsoft Learn', 'tech lead', 'gateway', 'junior', 'chill', 'hype', 'Linkin Park', 'Hybrid Theory', 'Meteora', 'Three Days Grace', 'One-X', 'Paramore', 'Brand New Eyes', 'AI/ML', 'AI', 'IT',
 ];
 const TERMS = new RegExp(`(?<![\\p{L}\\d])(${ENGLISH_TERMS.join('|')})(?![\\p{L}\\d])`, 'gu');
 
