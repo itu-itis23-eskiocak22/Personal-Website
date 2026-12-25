@@ -2,7 +2,12 @@
 const VOICE = 'en-US-BrianMultilingualNeural';
 export const MAX_SPEECH_CHARS = 1000;
 // Türkçe cümlede İngilizce okunması gereken ifadeler. Uzun olan önce yazılmalı.
+// "Intern" bilerek yok: İngilizce okununca ardından gelen "olarak" ile birleşip bozuluyor.
 const ENGLISH_TERMS = [
+  'IT Infrastructure Solution Design', 'IT Infrastructure', 'Infrastructure',
+  'Solution Design', 'Foundational Technologies', 'Working Student', 'Event Coordinator',
+  'Computer Organization', 'Introduction to Networks', 'Azure Administrator Associate', 'Microsoft Azure Speech',
+  'Algorithm Team', 'Robotics', 'Skyscanner', 'framework', 'startup', 'deadline', 'switch', 'Worker',
   'Cloudflare Workers AI', 'Cloudflare Workers', 'Cloudflare', 'IT Service Desk', 'Service Desk', 'Power Automate',
   'Power ?BI', 'ArcSight Logger', 'Computer Engineering', 'Microsoft Azure', 'Azure', 'Unbound App', 'Unbound',
   'transfer learning', 'predictive maintenance', 'multivariate', 'machine learning', 'open-weight', 'serverless',
@@ -17,11 +22,15 @@ const escapeXml = (text) =>
 
 /** Ziyaretçi site dilinden farklı bir dilde yazabilir; dili cevabın kendisinden anla. */
 export function detectLanguage(text) {
-  const words = text.toLocaleLowerCase('tr').match(/\p{L}+/gu) ?? [];
+  // Listedeki terimler sayılmaz: "IT" yoksa "it" sanılıp Türkçe cevap İngilizce okunur
+  const rest = text.replace(TERMS, ' ');
+  const words = rest.toLocaleLowerCase('tr').match(/\p{L}+/gu) ?? [];
   const count = (list) => words.filter((w) => list.includes(w)).length;
   const en = count(['the', 'and', 'a', 'an', 'to', 'of', 'in', 'ın', 'is', 'ıs', 'it', 'ıt', 'my', 'you', 'can', 'at', 'for', 'with', 'am', 'are', 'have', 'yes', 'not', 'ı', 'hi', 'thanks']);
   const tr = count(['ve', 'bir', 'bu', 'da', 'de', 'için', 'ile', 'ben', 'çok', 'ama', 'en', 'daha', 'sen', 'olarak', 'değil', 'var', 'evet', 'selam']);
-  return en > tr ? 'en' : 'tr';
+  // Küçük harfle başlayan ve Türkçe harf içeren kelimeler (özel isimler sayılmaz)
+  const turkish = (rest.match(/(?<!\p{L})\p{Ll}\p{L}*/gu) ?? []).filter((w) => /[ışğçöü]/.test(w)).length;
+  return en > tr + turkish ? 'en' : 'tr';
 }
 
 export function buildSsml(text) {

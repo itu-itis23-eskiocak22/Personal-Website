@@ -98,10 +98,14 @@ test('speaks only replies signed by the bot', async () => {
 
 test('marks language and English terms for speech', () => {
   assert.equal(detectLanguage('I study at ITU and it is great.'), 'en');
+  assert.equal(detectLanguage("I work in IT with Prof. İlkay Öksüz at Mercedes-Benz Türk."), 'en');
+  assert.equal(detectLanguage("Siemens'te IT Service Desk, Mercedes'te IT altyapısı."), 'tr');
   assert.equal(detectLanguage("Prof. İlkay Öksüz ile çalışıyorum."), 'tr');
   const ssml = buildSsml('Cloud & <b> için backend yazdım, italik değil.');
   assert.match(ssml, /<lang xml:lang="en-US">Cloud<\/lang>/);
   assert.match(ssml, /<lang xml:lang="en-US">backend<\/lang>/);
+  const job = buildSsml("Ali şu an Mercedes-Benz Türk'te IT Infrastructure Solution Design Intern olarak çalışıyor.");
+  assert.match(job, /<lang xml:lang="en-US">IT Infrastructure Solution Design<\/lang>/);
   assert.match(ssml, /&amp; &lt;b&gt;/);
   assert.equal(ssml.match(/en-US">/g).length, 2);
 });
